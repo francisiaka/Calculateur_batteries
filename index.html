@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur Besoins Énergétiques - INFRASTEL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0066b3 0%, #003d6b 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 4px solid #0066b3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo {
+            max-width: 250px;
+            height: auto;
+        }
+        
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .header-title h1 {
+            color: #0066b3;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .header-title p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .intro-box {
+            background: #e3f2fd;
+            border-left: 5px solid #0066b3;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .intro-box h3 {
+            color: #0066b3;
+            margin-bottom: 10px;
+        }
+        
+        .intro-box p {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #0066b3;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .equipment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .equipment-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .equipment-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .equipment-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .equipment-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .input-group label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .input-group input,
+        .input-group select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #0066b3;
+        }
+        
+        .help-text {
+            font-size: 0.85em;
+            color: #999;
+            font-style: italic;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-add {
+            background: #28a745;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-add:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+        }
+        
+        .btn-remove:hover {
+            background: #c82333;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #0066b3 0%, #003d6b 100%);
+            color: white;
+            width: 100%;
+            font-size: 1.2em;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 102, 179, 0.4);
+        }
+        
+        .autonomy-section {
+            background: linear-gradient(135deg, #0066b3 0%, #003d6b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .autonomy-title {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .autonomy-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .autonomy-option {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .autonomy-option:hover {
+            border-color: #0066b3;
+            transform: scale(1.05);
+        }
+        
+        .autonomy-option.selected {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .autonomy-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0066b3;
+        }
+        
+        .autonomy-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .results-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, #0066b3 0%, #003d6b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .summary-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .summary-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .summary-unit {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+        
+        .contact-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .contact-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .contact-box p {
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .btn {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                max-width: 200px;
+            }
+            
+            .equipment-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .autonomy-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- Logo INFRASTEL -->
+            <svg class="logo" viewBox="0 0 700 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Motif géométrique -->
+                <rect x="0" y="20" width="20" height="20" fill="#0066b3"/>
+                <rect x="25" y="20" width="20" height="20" fill="#0066b3"/>
+                <rect x="12.5" y="0" width="20" height="20" fill="#0066b3"/>
+                <rect x="12.5" y="40" width="20" height="20" fill="#0066b3"/>
+                <rect x="50" y="20" width="20" height="20" fill="#0066b3"/>
+                
+                <!-- Texte INFRAS -->
+                <text x="85" y="55" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#0066b3">INFRAS</text>
+                
+                <!-- Texte TEL -->
+                <text x="345" y="55" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#000000">TEL</text>
+            </svg>
+            
+            <div class="header-title">
+                <h1>Calculateur de Besoins Énergétiques</h1>
+                <p>Obtenez votre devis personnalisé en quelques clics</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="intro-box">
+                <h3>📝 Comment remplir ce formulaire ?</h3>
+                <p>
+                    <strong>1.</strong> Listez tous vos équipements électriques<br>
+                    <strong>2.</strong> Sélectionnez le type d'appareil dans la liste<br>
+                    <strong>3.</strong> Indiquez combien vous en avez et combien d'heures par jour vous les utilisez<br>
+                    <strong>4.</strong> Choisissez l'autonomie souhaitée pendant les coupures<br>
+                    <strong>5.</strong> Cliquez sur "Calculer mes besoins" pour voir le résumé
+                </p>
+            </div>
+            
+            <!-- Section Équipements -->
+            <div class="section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="section-title">🔌 Mes Équipements</div>
+                    <button class="btn btn-add" onclick="addEquipment()">
+                        <span style="font-size: 1.5em;">+</span> Ajouter un équipement
+                    </button>
+                </div>
+                
+                <div id="equipmentList" class="equipment-list">
+                    <!-- Les équipements seront ajoutés ici -->
+                </div>
+            </div>
+            
+            <!-- Section Autonomie -->
+            <div class="section">
+                <div class="section-title">⏱️ Autonomie Souhaitée</div>
+                <div class="autonomy-section">
+                    <div class="autonomy-title">Combien d'heures de fonctionnement voulez-vous pendant les coupures ?</div>
+                    <div class="autonomy-options" id="autonomyOptions">
+                        <!-- Options générées dynamiquement -->
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-submit" onclick="calculate()">
+                📊 Calculer mes Besoins
+            </button>
+            
+            <!-- Section Résultats -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <h2 style="color: #0066b3; margin-bottom: 20px; text-align: center;">📋 Résumé de vos Besoins</h2>
+                
+                <div class="summary-grid" id="summaryGrid">
+                    <!-- Résultats affichés ici -->
+                </div>
+                
+                <div class="contact-box">
+                    <h3>✉️ Recevez votre Devis Personnalisé INFRASTEL</h3>
+                    <p>Contactez-nous avec ces informations pour recevoir vos solutions et tarifs détaillés</p>
+                    <p style="margin-top: 15px; font-weight: bold; font-size: 1.2em;">
+                        📱 Tél : [Votre numéro]<br>
+                        📧 Email : [Votre email]<br>
+                        📍 Adresse : [Votre adresse]
+                    </p>
+                    <button class="btn" style="background: #0066b3; color: white; margin-top: 15px;" onclick="window.print()">
+                        🖨️ Imprimer ce Résumé
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Types d'équipements prédéfinis (simplifiés pour clients)
+        const equipmentTypes = {
+            'frigo': { label: 'Réfrigérateur / Congélateur', defaultPower: 150, isCompressor: true },
+            'clim': { label: 'Climatiseur', defaultPower: 1500, isCompressor: true },
+            'pompe': { label: 'Pompe à eau', defaultPower: 150, isCompressor: true },
+            'lumiere': { label: 'Ampoules / Éclairage', defaultPower: 10, isCompressor: false },
+            'tv': { label: 'Télévision', defaultPower: 100, isCompressor: false },
+            'ordi': { label: 'Ordinateur', defaultPower: 80, isCompressor: false },
+            'ventilo': { label: 'Ventilateur', defaultPower: 60, isCompressor: false },
+            'charge': { label: 'Chargeurs téléphone', defaultPower: 20, isCompressor: false },
+            'mixeur': { label: 'Mixeur / Blender', defaultPower: 150, isCompressor: false },
+            'ampli': { label: 'Amplificateur / Sono', defaultPower: 150, isCompressor: false },
+            'fer': { label: 'Fer à repasser', defaultPower: 1200, isCompressor: false },
+            'bouilloire': { label: 'Bouilloire électrique', defaultPower: 2000, isCompressor: false },
+            'autre': { label: 'Autre équipement', defaultPower: 100, isCompressor: false }
+        };
+
+        // Options d'autonomie
+        const autonomyOptions = [
+            { hours: 4, label: 'Courte (4h)' },
+            { hours: 8, label: 'Moyenne (8h)' },
+            { hours: 12, label: 'Longue (12h)' },
+            { hours: 24, label: 'Journée complète' }
+        ];
+
+        // Données
+        let equipments = [];
+        let nextId = 1;
+        let selectedAutonomy = 12;
+
+        // Initialisation
+        function init() {
+            // Ajouter 3 équipements par défaut
+            addEquipment();
+            addEquipment();
+            addEquipment();
+            
+            // Créer les options d'autonomie
+            renderAutonomyOptions();
+        }
+
+        function renderAutonomyOptions() {
+            const container = document.getElementById('autonomyOptions');
+            container.innerHTML = autonomyOptions.map(opt => `
+                <div class="autonomy-option ${opt.hours === selectedAutonomy ? 'selected' : ''}" 
+                     onclick="selectAutonomy(${opt.hours})">
+                    <div class="autonomy-value">${opt.hours}h</div>
+                    <div class="autonomy-label">${opt.label}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectAutonomy(hours) {
+            selectedAutonomy = hours;
+            renderAutonomyOptions();
+        }
+
+        function addEquipment() {
+            equipments.push({
+                id: nextId++,
+                name: '',
+                type: 'lumiere',
+                quantity: 1,
+                power: 10,
+                hours: 4,
+                isCompressor: false
+            });
+            renderEquipments();
+        }
+
+        function removeEquipment(id) {
+            equipments = equipments.filter(eq => eq.id !== id);
+            renderEquipments();
+        }
+
+        function updateEquipment(id, field, value) {
+            const eq = equipments.find(e => e.id === id);
+            if (eq) {
+                if (field === 'type') {
+                    eq.type = value;
+                    eq.power = equipmentTypes[value].defaultPower;
+                    eq.isCompressor = equipmentTypes[value].isCompressor;
+                    eq.name = equipmentTypes[value].label;
+                } else {
+                    eq[field] = value;
+                }
+                renderEquipments();
+            }
+        }
+
+        function renderEquipments() {
+            const list = document.getElementById('equipmentList');
+            
+            if (equipments.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Aucun équipement. Cliquez sur "+ Ajouter un équipement"</p>';
+                return;
+            }
+            
+            list.innerHTML = equipments.map((eq, index) => `
+                <div class="equipment-item">
+                    <div class="equipment-header">
+                        <div class="equipment-name">Équipement ${index + 1}</div>
+                        ${equipments.length > 1 ? `<button class="btn btn-remove" onclick="removeEquipment(${eq.id})">🗑️ Supprimer</button>` : ''}
+                    </div>
+                    
+                    <div class="equipment-inputs">
+                        <div class="input-group">
+                            <label>Type d'équipement *</label>
+                            <select onchange="updateEquipment(${eq.id}, 'type', this.value)" style="padding: 10px;">
+                                ${Object.entries(equipmentTypes).map(([key, type]) => `
+                                    <option value="${key}" ${eq.type === key ? 'selected' : ''}>
+                                        ${type.label}
+                                    </option>
+                                `).join('')}
+                            </select>
+                            <span class="help-text">Choisissez le type qui correspond</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Nombre d'unités *</label>
+                            <input type="number" value="${eq.quantity}" min="1" 
+                                   onchange="updateEquipment(${eq.id}, 'quantity', this.value)">
+                            <span class="help-text">Combien vous en avez ?</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Puissance (Watts) *</label>
+                            <input type="number" value="${eq.power}" min="1" 
+                                   onchange="updateEquipment(${eq.id}, 'power', this.value)">
+                            <span class="help-text">Voir sur l'étiquette de l'appareil</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Heures d'utilisation/jour *</label>
+                            <input type="number" value="${eq.hours}" min="0.5" step="0.5" 
+                                   onchange="updateEquipment(${eq.id}, 'hours', this.value)">
+                            <span class="help-text">Combien d'heures par jour ?</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function calculate() {
+            // Validation
+            if (equipments.length === 0) {
+                alert('Veuillez ajouter au moins un équipement');
+                return;
+            }
+
+            // Calculs
+            const dailyConsumption = equipments.reduce((sum, eq) => 
+                sum + (eq.quantity * eq.power * eq.hours), 0);
+            
+            const consumptionForAutonomy = dailyConsumption * (selectedAutonomy / 24);
+            
+            const peakPower = equipments.reduce((sum, eq) => {
+                const mult = eq.isCompressor ? 3 : 1;
+                return sum + (eq.quantity * eq.power * mult);
+            }, 0);
+
+            const nbEquipments = equipments.reduce((sum, eq) => sum + eq.quantity, 0);
+
+            // Afficher résultats
+            document.getElementById('summaryGrid').innerHTML = `
+                <div class="summary-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="summary-label">Nombre d'Équipements</div>
+                    <div class="summary-value">${nbEquipments}</div>
+                    <div class="summary-unit">appareils</div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-label">Consommation Quotidienne</div>
+                    <div class="summary-value">${dailyConsumption.toFixed(0)}</div>
+                    <div class="summary-unit">Wh/jour</div>
+                </div>
+                
+                <div class="summary-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="summary-label">Pour ${selectedAutonomy}h d'autonomie</div>
+                    <div class="summary-value">${consumptionForAutonomy.toFixed(0)}</div>
+                    <div class="summary-unit">Wh nécessaires</div>
+                </div>
+                
+                <div class="summary-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <div class="summary-label">Puissance Maximum</div>
+                    <div class="summary-value">${peakPower.toFixed(0)}</div>
+                    <div class="summary-unit">Watts</div>
+                </div>
+            `;
+            
+            // Afficher la section résultats
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            // Scroll vers les résultats
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialisation au chargement
+        init();
+    </script>
+</body>
+</html>
